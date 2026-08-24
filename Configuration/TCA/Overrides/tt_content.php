@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use OliverThiele\OtSitekitbase\Backend\Preview\GenericPreviewRenderer;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -13,15 +14,22 @@ call_user_func(
     static function () {
         $ll = 'LLL:EXT:ot_heroimage/Resources/Private/Language/locallang_be.xlf:';
 
-        ExtensionManagementUtility::addPlugin(
-            [
-                'label' => $ll . 'wizard.title',
-                'description' => $ll . 'wizard.description',
-                'value' => 'ot_heroimage',
-                'icon' => 'ot-heroimage',
-                'group' => 'extras',
-            ],
-        );
+        $pluginItem = [
+            'label' => $ll . 'wizard.title',
+            'description' => $ll . 'wizard.description',
+            'value' => 'ot_heroimage',
+            'icon' => 'ot-heroimage',
+            'group' => 'extras',
+        ];
+
+        // The signature of addPlugin() differs between TYPO3 v13 and v14:
+        // v13: addPlugin($itemArray, ?string $type = null, ?string $extensionKey = null) — $extensionKey is mandatory
+        // v14: addPlugin($itemArray, string $flexForm = '') — a second argument is treated as a FlexForm reference
+        if ((new Typo3Version())->getMajorVersion() >= 14) {
+            ExtensionManagementUtility::addPlugin($pluginItem);
+        } else {
+            ExtensionManagementUtility::addPlugin($pluginItem, 'CType', 'ot_heroimage');
+        }
 
         // Basis configuration of the field `ot_layouts` (used in other extensions)
         $tempColumns = [

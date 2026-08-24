@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [5.0.3] — 2026-08-24
+
+### Fixed
+
+- Restore the `addPlugin()` arguments removed in 5.0.2 for TYPO3 v13, where `$extensionKey` is mandatory and its absence raised `InvalidArgumentException: No extension key could be determined when calling addPlugin()` while building the TCA, breaking every frontend and backend request. The call is now branched on the TYPO3 major version, keeping the v14 signature (`addPlugin($itemArray, string $flexForm = '')`) intact
+
+---
+
 ## [5.0.2] — 2026-05-22
 
 ### Fixed
