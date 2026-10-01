@@ -34,7 +34,11 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "ot_heroimage"
+			"extension-key": "ot_heroimage",
+			"version": "6.1.0",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	}
 }
